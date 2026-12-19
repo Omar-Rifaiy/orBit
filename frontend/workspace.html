@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#efece4">
+    <meta name="description" content="Build a transportation tableau, validate and balance the model, then generate and inspect initial solutions and Stepping Stone optimization.">
+    <title>Workspace — ORBIT</title>
+    <link rel="icon" href="./assets/orbit-mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/workspace.css">
+    <link rel="stylesheet" href="./css/tableau.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to workspace</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img class="brand-mark" src="./assets/orbit-mark.svg" alt="">
+        <span>
+          <span class="brand-name">ORBIT</span>
+          <span class="brand-sub">Workspace</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./workspace.html" aria-current="page">Workspace</a></li>
+        </ul>
+      </nav>
+      <p class="health" id="health" data-state="unknown" role="status">Checking engine…</p>
+    </header>
+
+    <main class="wrap workspace" id="workspace">
+      <div class="workspace-intro">
+        <div>
+          <p class="kicker">Transportation laboratory</p>
+          <h1>Define the shipment problem.</h1>
+          <p>The interior of the tableau is unit cost. Supply sits on the right, demand along the bottom. Names stay in the browser; only costs, supply, and demand are sent to Node.js.</p>
+        </div>
+      </div>
+
+      <ol class="workflow" aria-label="Recommended workflow">
+        <li><a href="#model"><small>01</small> Model</a></li>
+        <li><a href="#actions"><small>02</small> Validate</a></li>
+        <li><a href="#actions"><small>03</small> Balance</a></li>
+        <li><a href="#actions"><small>04</small> Solve</a></li>
+        <li><a href="#results"><small>05</small> Inspect</a></li>
+      </ol>
+
+      <div class="layout">
+        <section class="panel" id="model">
+          <div class="panel-head">
+            <h2>Cost tableau</h2>
+            <div class="toolbar">
+              <label class="visually-hidden" for="preset">Load an example</label>
+              <select id="preset">
+                <option value="">Examples</option>
+              </select>
+              <button class="btn btn-secondary" id="add-source" type="button">Add source</button>
+              <button class="btn btn-secondary" id="add-destination" type="button">Add destination</button>
+            </div>
+          </div>
+          <div id="tableau"></div>
+          <div id="live-status"></div>
+        </section>
+
+        <aside class="panel" id="actions">
+          <h2>Solve</h2>
+          <div id="message" class="banner" hidden role="alert"></div>
+          <p id="sr-live" class="sr-status" aria-live="polite"></p>
+          <form id="solve-form">
+            <fieldset class="field">
+              <legend class="legend">Initial feasible method</legend>
+              <div class="method-list" id="methods"></div>
+            </fieldset>
+            <label class="switch">
+              <input id="optimize" type="checkbox" checked>
+              <span>
+                <strong>Run Stepping Stone after construction</strong>
+                <span class="hint">When enabled, the unified solver generates an initial plan and then attempts optimization. A degenerate basis cannot be improved yet.</span>
+              </span>
+            </label>
+            <div class="actions">
+              <button class="btn btn-secondary" id="validate-btn" type="button" data-submit>Validate model</button>
+              <button class="btn btn-secondary" id="balance-btn" type="button" data-submit>Balance problem</button>
+              <button class="btn btn-primary" id="solve-btn" type="button" data-submit>Generate solution</button>
+              <button class="btn btn-ghost" id="stepping-btn" type="button" data-submit>Optimize last initial allocation</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+
+      <section class="results" id="results" hidden></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>API base <code>http://127.0.0.1:3000</code> · GET <code>/api/v1/health</code> · POST transportation routes under <code>/api/v1/transportation</code>.</p>
+      </div>
+    </footer>
+    <script type="module" src="./js/workspace.js"></script>
+  </body>
+</html>

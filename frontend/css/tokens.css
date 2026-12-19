@@ -1,0 +1,43 @@
+:root {
+  --paper: #efece4;
+  --paper-raised: #f7f4ec;
+  --paper-sunken: #e7e2d6;
+  --ink: #12181c;
+  --ink-soft: #3d454b;
+  --muted: #6b7378;
+  --line: #d4cec0;
+  --line-strong: #b9b2a2;
+  --teal: #1f6f6a;
+  --teal-deep: #164f4b;
+  --teal-soft: #dceae8;
+  --copper: #c45c26;
+  --copper-deep: #9a4318;
+  --copper-soft: #f3e4d8;
+  --ochre: #8a6a2a;
+  --ochre-soft: #f1e6c8;
+  --danger: #8f2d2d;
+  --danger-soft: #f3dcdc;
+  --focus: #1f6f6a;
+  --shadow: 0 12px 40px rgba(18, 24, 28, 0.08);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --max: 1180px;
+  --header-h: 4.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0;
+  }
+}

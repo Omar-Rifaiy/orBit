@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#efece4">
+    <meta name="description" content="ORBIT is an Operations Research laboratory for transportation problems: build a cost tableau, generate an initial feasible solution, and inspect Stepping Stone optimization.">
+    <title>ORBIT — Transportation Problem Laboratory</title>
+    <link rel="icon" href="./assets/orbit-mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/landing.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-current="page">
+        <img class="brand-mark" src="./assets/orbit-mark.svg" alt="">
+        <span>
+          <span class="brand-name">ORBIT</span>
+          <span class="brand-sub">Operations Research</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#methods">Methods</a></li>
+          <li><a href="#process">Workflow</a></li>
+          <li><a href="./workspace.html">Workspace</a></li>
+        </ul>
+      </nav>
+      <p class="health" id="health" data-state="unknown" role="status">Checking engine…</p>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <section class="hero">
+          <div>
+            <p class="kicker">Transportation models · Initial solutions · Stepping Stone</p>
+            <h1>Move goods at the lowest defensible cost.</h1>
+            <p class="hero-lead">
+              ORBIT is a laboratory for the classical transportation problem. You describe sources, destinations, and unit costs. The engine validates the model, balances it when needed, constructs an initial feasible plan, and can improve that plan with Stepping Stone — without ever pretending an initial solution is optimal.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="./workspace.html">Open the workspace</a>
+              <a class="btn btn-secondary" href="#process">See the workflow</a>
+            </div>
+          </div>
+          <figure class="hero-aside">
+            <img
+              class="hero-photo"
+              src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1400&q=80"
+              alt="Stacked shipping containers in a port yard, representing freight moving from sources to destinations."
+              width="900"
+              height="700">
+            <figcaption class="hero-caption">A transportation tableau is a port in miniature: supply on one shore, demand on the other, cost on every route.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="methods">
+          <p class="kicker">Algorithms in the engine</p>
+          <h2>Three ways to start. One way to improve.</h2>
+          <p>Every serious transportation solution begins with a basic feasible plan. ORBIT keeps construction and optimization as separate, inspectable stages.</p>
+          <div class="methods">
+            <article class="method-card">
+              <span class="algo">NWCM</span>
+              <h3>North-West Corner</h3>
+              <p>Fills the tableau from the top-left cell. It ignores unit costs, which makes it easy to demonstrate and often a weak starting plan.</p>
+            </article>
+            <article class="method-card">
+              <span class="algo">MCM</span>
+              <h3>Minimum Cost</h3>
+              <p>Always occupies the cheapest remaining route. The construction is greedy, feasible, and usually closer to a good shipping pattern.</p>
+            </article>
+            <article class="method-card">
+              <span class="algo">VAM</span>
+              <h3>Vogel’s Approximation</h3>
+              <p>Uses row and column penalties — the price of missing the best cell — so expensive leftover assignments are less likely.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="process">
+          <p class="kicker">How a session runs</p>
+          <h2>A complete, examinable workflow.</h2>
+          <ol class="process">
+            <li>
+              <h3>Model</h3>
+              <p>Name sources and destinations, enter unit costs, supply, and demand.</p>
+            </li>
+            <li>
+              <h3>Validate</h3>
+              <p>The engine checks dimensions and reports whether the problem is balanced.</p>
+            </li>
+            <li>
+              <h3>Balance</h3>
+              <p>A dummy source or destination with zero cost absorbs any surplus.</p>
+            </li>
+            <li>
+              <h3>Construct</h3>
+              <p>Choose NWCM, Minimum Cost, or Vogel to obtain a feasible allocation.</p>
+            </li>
+            <li>
+              <h3>Improve</h3>
+              <p>Stepping Stone searches negative improvement indices and closed loops.</p>
+            </li>
+          </ol>
+          <div class="formula">
+            <p class="kicker">What is being minimized</p>
+            <p>Minimize Z = Σ<sub>i</sub> Σ<sub>j</sub> c<sub>ij</sub> x<sub>ij</sub></p>
+            <p>subject to Σ<sub>j</sub> x<sub>ij</sub> = a<sub>i</sub>, Σ<sub>i</sub> x<sub>ij</sub> = b<sub>j</sub>, x<sub>ij</sub> ≥ 0</p>
+          </div>
+        </section>
+
+        <section class="section note-row">
+          <div>
+            <p class="kicker">For the defense</p>
+            <h2>Designed to be explained, not just executed.</h2>
+            <p>The workspace shows remaining supply and demand after each construction step, Vogel penalties, basic variables, degeneracy against m + n − 1, and — when optimization runs — potentials, improvement indices, signed loops, and θ. If Stepping Stone is unavailable because the basis is degenerate, the engine’s explanation is shown verbatim.</p>
+            <p><a class="btn btn-primary" href="./workspace.html">Start with the classic 3×3 example</a></p>
+          </div>
+          <figure class="photo-strip">
+            <img
+              src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80"
+              alt="Interior of a warehouse with pallet racking, used as a visual for supply points in a transportation model."
+              width="800"
+              height="520">
+            <figcaption>Photo: warehouse supply interior, Unsplash.</figcaption>
+          </figure>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>ORBIT talks only to the Node.js backend at <code>127.0.0.1:3000</code>. The Python engine is never called from the browser. Hero photograph: shipping containers, Unsplash.</p>
+      </div>
+    </footer>
+    <script type="module" src="./js/landing.js"></script>
+  </body>
+</html>
